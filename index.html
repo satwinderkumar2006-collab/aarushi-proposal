@@ -1,116 +1,136 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>For Aarushi ❤️</title>
-  <style>
-    body {
-      margin: 0;
-      padding: 0;
-      font-family: 'Segoe UI', sans-serif;
-      background: linear-gradient(to right, #ff9a9e, #fad0c4);
-      text-align: center;
-      color: #fff;
-      overflow: hidden;
-    }
+<meta charset="UTF-8">
+<title>For Aarushi ❤️</title>
 
-    .container {
-      margin-top: 100px;
-    }
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(to right, #ff9a9e, #fad0c4);
+  text-align: center;
+  color: white;
+  overflow: hidden;
+}
 
-    h1 {
-      font-size: 3em;
-      animation: fadeIn 2s ease-in-out;
-    }
+.container {
+  margin-top: 100px;
+}
 
-    p {
-      font-size: 1.5em;
-      margin: 20px;
-      animation: fadeIn 3s ease-in-out;
-    }
+h1, p {
+  animation: fadeIn 1.5s ease-in-out;
+}
 
-    button {
-      padding: 15px 30px;
-      font-size: 1.2em;
-      border: none;
-      border-radius: 25px;
-      margin: 10px;
-      cursor: pointer;
-      transition: 0.3s;
-    }
+button {
+  padding: 12px 25px;
+  margin: 10px;
+  border: none;
+  border-radius: 20px;
+  font-size: 1.1em;
+  cursor: pointer;
+  transition: 0.3s;
+}
 
-    .yes {
-      background-color: #ff4d6d;
-      color: white;
-    }
+.yes { background-color: #ff4d6d; color: white; }
+.no { background-color: white; color: #ff4d6d; }
 
-    .no {
-      background-color: #fff;
-      color: #ff4d6d;
-    }
+button:hover {
+  transform: scale(1.1);
+}
 
-    button:hover {
-      transform: scale(1.1);
-    }
+@keyframes fadeIn {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
 
-    .heart {
-      position: absolute;
-      color: #ff4d6d;
-      font-size: 20px;
-      animation: float 5s linear infinite;
-    }
+/* hearts */
+.heart {
+  position: absolute;
+  color: #ff4d6d;
+  font-size: 20px;
+  animation: float 5s linear infinite;
+}
 
-    @keyframes float {
-      0% { transform: translateY(100vh); opacity: 1; }
-      100% { transform: translateY(-10vh); opacity: 0; }
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-  </style>
+@keyframes float {
+  0% { transform: translateY(100vh); opacity: 1; }
+  100% { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
 </head>
+
 <body>
 
-<div class="container">
-  <h1>Dear Aarushi ❤️</h1>
-  <p>
-    From the moment you came into my life,<br>
-    everything became more beautiful.<br><br>
-    You make me smile in ways I never imagined,<br>
-    and I truly cherish every moment with you.<br><br>
-    Aarushi, would you do me the honor of being mine? 💖
-  </p>
+<div class="container" id="content">
+  <h1>Hi Aarushi ❤️</h1>
+  <p>How are you?</p>
 
-  <button class="yes" onclick="yesClicked()">Yes 💕</button>
-  <button class="no" onclick="noClicked()">No 😢</button>
+  <p>I really want to ask you something…<br>Will you allow me?</p>
 
-  <h2 id="response"></h2>
+  <button class="yes" onclick="step2()">Yes 💕</button>
+  <button class="no" onclick="noFirst()">No 😅</button>
 </div>
 
 <script>
-  function yesClicked() {
-    document.getElementById("response").innerHTML = "You just made me the happiest person alive ❤️";
-  }
+function step2() {
+  document.getElementById("content").innerHTML = `
+    <h1>Hey Aarushi ❤️</h1>
+    <p>
+      I’ve been wanting to tell you this for a while…<br><br>
+      I genuinely enjoy talking to you and being around you.<br>
+      You make things feel lighter, happier, and special in a way I can’t explain.<br><br>
+      Somewhere along the way, I started developing feelings for you… 💖<br><br>
+      I really like you.
+    </p>
 
-  function noClicked() {
-    document.getElementById("response").innerHTML = "I'll keep trying to win your heart 💔";
-  }
+    <p>Would you like to be something more than just friends?</p>
 
-  // Floating hearts
-  setInterval(() => {
-    const heart = document.createElement("div");
-    heart.classList.add("heart");
-    heart.innerHTML = "❤";
-    heart.style.left = Math.random() * 100 + "vw";
-    heart.style.fontSize = (Math.random() * 20 + 10) + "px";
-    document.body.appendChild(heart);
+    <button class="yes" onclick="finalYes()">Yes 💕</button>
+    <button class="no" onclick="finalNo()">No 💔</button>
+  `;
+}
 
-    setTimeout(() => {
-      heart.remove();
-    }, 5000);
-  }, 300);
+function noFirst() {
+  document.getElementById("content").innerHTML = `
+    <h1>Please 🥺</h1>
+    <p>At least hear me out once… it really means a lot to me 💌</p>
+    <button class="yes" onclick="step2()">Okay ❤️</button>
+  `;
+}
+
+function finalYes() {
+  document.getElementById("content").innerHTML = `
+    <h1>❤️ Thank You Aarushi ❤️</h1>
+    <p>
+      You just made me the happiest person alive! 💖<br><br>
+      I promise to always respect you, care for you,<br>
+      and make you smile as much as I can 😊
+    </p>
+  `;
+}
+
+function finalNo() {
+  document.getElementById("content").innerHTML = `
+    <h1>It's okay 💔</h1>
+    <p>
+      I respect your feelings, always.<br><br>
+      No matter what, you’ll always be someone special to me.<br>
+      Thank you for being honest 💌
+    </p>
+  `;
+}
+
+// floating hearts
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "❤";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 5000);
+}, 300);
 </script>
 
 </body>
